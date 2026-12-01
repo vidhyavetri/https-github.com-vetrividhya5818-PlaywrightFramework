@@ -1,0 +1,23 @@
+# Official Playwright Image
+
+FROM mcr.microsoft.com/playwright:v1.56.0-noble
+
+# Create working directory
+
+WORKDIR /app
+
+# Copy package files
+
+COPY package*.json ./
+
+# Install dependencies
+
+RUN npm install
+
+# Copy framework
+
+COPY . .
+
+# Execute tests
+
+CMD ["npx", "playwright", "test"]
